@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Calculator</title>
+    <style>
+        .outer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .header{
+            color:  white;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            text-align: left;
+        }
+       .container{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height:500px;
+        width:350px;
+        border:1px solid gray;
+        background-color:#2e3032;
+        border-radius: 25px;
+       }
+       .buttons{
+        display: flex;
+        flex-direction: column;
+        margin: 20px;
+       }
+       button{
+        background-color: #454647;
+        color:white;
+        border: none;
+        height:55px;
+        width:55px;
+        border-radius: 10px;
+        font-size: 20px;
+        margin:5px;
+        
+       }
+       button:hover{
+         background-color: #626263;
+       }
+       input{
+        height:50px;
+        width:250px;
+        border: 1px solid  #1e293b;
+        border-radius: 5px;
+        background-color: #3c4149;
+        text-align: end;
+        color:white;
+        font-size: 20px;
+       }
+       #equal{
+        width:120px;
+        background-color: rgb(71, 159, 82);
+       }
+       #equal:hover{
+        background-color:  rgb(47, 129, 58);
+       }
+       #clear{
+        background-color: rgb(167, 73, 73);
+       }
+       #clear:hover{
+         background-color: rgb(175, 55, 55);
+       }
+       .operator{
+       background-color: rgb(219, 167, 71);
+       }
+       .operator:hover{
+         background-color: rgb(162, 119, 37);
+       }
+    </style
+</head>
+<body>
+ <div class="outer" >  
+    <div class="container">
+        <div class="header">
+            <h1><i class="fa-solid fa-calculator"></i>Calculator</h1>
+        </div>
+        <div class="inputfeilds">
+            <input type="Numbers" id="display" value="0">
+        </div>
+        <div class="buttons">
+            <div class="btns1">
+                <button type="button" onclick="display('1')">1</button>
+                <button type="button" onclick="display('2')">2</button>
+                <button type="button" onclick="display('3')">3</button>
+                <button type="button" id="clear" onclick="clearDisplay()">C</button>
+                
+            </div>
+             <div class="btns2">
+                <button type="button" onclick="display('4')">4</button>
+                <button type="button" onclick="display('5')">5</button>
+                <button type="button" onclick="display('6')">6</button>
+                <button type="button" class="operator" onclick="del()">del</button>
+               
+            </div>
+             <div class="btns3">
+                <button type="button" onclick="display('7')">7</button>
+                <button type="button" onclick="display('8')">8</button>
+                <button type="button" onclick="display('9')">9</button>
+                <button type="button" class="operator" onclick="display('+')">+</button>
+            </div>
+             <div class="btns4">
+                <button type="button" onclick="display('.')">.</button>
+                <button type="button" onclick="display('0')">0</button>
+                <button type="button" onclick="display('%')">%</button>
+                <button type="button"  class="operator" onclick="display('-')">-</button>
+            </div>
+             <div class="btns5">
+                <button type="button" class="operator" onclick="display('/')">/</button>
+                <button type="button" class="operator" onclick="display('*')">*</button>
+                <button type="button"  id="equal" onclick="calculator()">=</button>
+            </div>
+        </div>
+    </div>
+</div>
+    <script>
+        function display(val){
+             let display=document.getElementById("display");
+             if(display.value==="0"){
+                return display.value=val;
+             }else{
+                return display.value+=val;
+             }
+        }
+        function calculator(){
+            let exp=document.getElementById("display").value;
+            if (exp===""){
+                return;
+            }
+            document.getElementById("display").value=eval(exp);
+        }
+        function clearDisplay(){
+            document.getElementById("display").value="0";
+        }
+        function del(){
+            let display = document.getElementById("display");
+            display.value= display.value.slice(0,-1);
+            if(display.value === ""){
+            display.value = "0";
+        }
+        }
+    </script>
+</body>
+</html>
